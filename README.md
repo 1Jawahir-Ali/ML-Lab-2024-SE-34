@@ -51,7 +51,7 @@ Each lab is organized in its own folder and includes the code, notebooks, and da
 | 03 | [📂 Lab03](./Lab03) | *Pakistan Used Cars: Data Cleaning & Analysis* | ✅ Completed |
 | 04 | Lab04 | Coming soon... | ⏳ Upcoming |
 | 05 | [📂 Lab05](./Lab05) | *Simple Linear Regression* | ✅ Completed |
-| 06 | Lab06 | Coming soon... | ⏳ Upcoming |
+| 06 | [📂 Lab06](./Lab06) | *Multiple Regression* | ✅ Completed |
 | 07 | Lab07 | Coming soon... | ⏳ Upcoming |
 | 08 | Lab08 | Coming soon... | ⏳ Upcoming |
 | 09 | Lab09 | Coming soon... | ⏳ Upcoming |
@@ -156,7 +156,7 @@ By working through these labs, I am learning to:
 - [x] Lab 03
 - [ ] Lab 04
 - [x] Lab 05
-- [ ] Lab 06
+- [x] Lab 06
 - [ ] Lab 07
 - [ ] Lab 08
 - [ ] Lab 09
