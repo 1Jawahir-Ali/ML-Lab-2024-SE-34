@@ -11,7 +11,6 @@
 [![NumPy](https://img.shields.io/badge/NumPy-Math-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
 
 ![Status](https://img.shields.io/badge/Status-In%20Progress-brightgreen?style=flat-square)
-![Labs](https://img.shields.io/badge/Labs-3%20and%20counting-blue?style=flat-square)
 ![Made with Love](https://img.shields.io/badge/Made%20with-❤-red?style=flat-square)
 
 </div>
