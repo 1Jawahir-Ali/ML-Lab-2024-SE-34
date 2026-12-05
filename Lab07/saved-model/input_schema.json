@@ -1,0 +1,35 @@
+{
+  "model": {
+    "type": "string",
+    "allowed": [
+      "Alto",
+      "City IVTEC",
+      "Civic",
+      "Corolla GLI",
+      "Cultus VXR",
+      "Mehran VXR"
+    ]
+  },
+  "year": {
+    "type": "integer",
+    "trained_range": [
+      2005,
+      2018
+    ]
+  },
+  "km": {
+    "type": "integer",
+    "unit": "km",
+    "trained_range": [
+      1000,
+      300000
+    ]
+  },
+  "fuel": {
+    "type": "string",
+    "allowed": [
+      "Petrol",
+      "CNG"
+    ]
+  }
+}
