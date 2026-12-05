@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live used-car price estimator for Pakistan, powered by a machine-learning regression model.">
+  <title>Car Price · Live Used Car Estimator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232f5bff'/%3E%3Cpath d='M6 21L8.5 15.5Q9.5 14 11.5 14H24.5Q26.5 14 27.5 15.5L30 21V24H6Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+  <header class="glass topbar">
+    <a class="brand" href="#app" aria-label="Car Price home">
+      <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c8aff"/><stop offset="1" stop-color="#1f3fd8"/></linearGradient></defs>
+        <rect width="36" height="36" rx="10" fill="url(#lg)"/>
+        <path d="M6 21L8.5 15.5Q9.5 14 11.5 14H24.5Q26.5 14 27.5 15.5L30 21V24H6Z" fill="#fff"/>
+        <path d="M12 15.6H17V19.6H9.9ZM18.6 15.6H23.6Q24.4 15.6 24.9 16.6L26.2 19.6H18.6Z" fill="#2447e6"/>
+        <circle cx="11.5" cy="24.5" r="3" fill="#0b1530" stroke="#fff" stroke-width="1.6"/>
+        <circle cx="24.5" cy="24.5" r="3" fill="#0b1530" stroke="#fff" stroke-width="1.6"/>
+      </svg>
+      <span>Car Price</span>
+    </a>
+    <p class="tag">Used cars · Pakistan</p>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <p class="badge">Live machine-learning valuation</p>
+      <h1>Know what your car is really worth.</h1>
+      <p class="lead">Move a slider or change a field. The estimate updates instantly, using a regression model trained on OLX Pakistan ads.</p>
+    </section>
+
+    <div class="grid">
+      <section class="glass panel" aria-labelledby="t-car">
+        <h2 id="t-car">Your car</h2>
+        <form id="form" novalidate autocomplete="off">
+          <label class="field" for="model">Car model
+            <select id="model" name="model" required></select>
+          </label>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="year">Year</label>
+              <input id="year" name="year" type="number" inputmode="numeric" min="1990" max="2025" step="1" required>
+            </div>
+            <input id="yearRange" class="range" type="range" aria-label="Year slider" min="2005" max="2018" step="1">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="km">Mileage (km)</label>
+              <input id="km" name="km" type="number" inputmode="numeric" min="0" max="2000000" step="1000" required>
+            </div>
+            <input id="kmRange" class="range" type="range" aria-label="Mileage slider" min="0" max="300000" step="1000">
+          </div>
+
+          <fieldset class="segmented">
+            <legend>Fuel type</legend>
+            <label><input type="radio" name="fuel" value="Petrol" checked><span>Petrol</span></label>
+            <label><input type="radio" name="fuel" value="CNG"><span>CNG</span></label>
+          </fieldset>
+
+          <button type="button" id="reset" class="ghost">Reset</button>
+        </form>
+      </section>
+
+      <section class="glass panel result" aria-labelledby="t-est">
+        <div class="result-head">
+          <h2 id="t-est">Live estimate</h2>
+          <p id="status" class="chip" data-state="idle" role="status">Loading…</p>
+        </div>
+
+        <svg class="car" viewBox="0 0 360 130" role="img" aria-label="Car illustration">
+          <line x1="0" y1="121" x2="360" y2="121" class="road"/>
+          <g class="body">
+            <path d="M30 92 L38 74 Q44 66 56 63 L102 56 Q122 30 160 28 L218 28 Q246 30 262 54 L300 60 Q330 64 334 82 L336 96 Q336 100 330 100 L30 100 Q26 100 26 96 Z" class="shape"/>
+            <path d="M112 54 Q128 38 160 37 L184 37 L184 56 Z M194 37 L216 37 Q236 39 248 56 L194 56 Z" class="glassy"/>
+            <circle cx="92" cy="101" r="20" class="tyre"/><circle cx="92" cy="101" r="8" class="hub"/>
+            <circle cx="270" cy="101" r="20" class="tyre"/><circle cx="270" cy="101" r="8" class="hub"/>
+          </g>
+        </svg>
+
+        <p class="label">Estimated price</p>
+        <p class="price-line"><output id="price" for="model year km fuel">— — —</output><span class="unit">PKR</span></p>
+        <p id="range" class="range-text"></p>
+
+        <div id="barwrap" class="bar" hidden>
+          <div class="track"><div id="fill" class="fill"></div><div id="dot" class="dot"></div></div>
+          <div class="scale"><span>0</span><span>20 lakh</span><span>40 lakh</span></div>
+        </div>
+
+        <dl class="stats">
+          <div><dt>Low</dt><dd id="sLow">—</dd></div>
+          <div><dt>High</dt><dd id="sHigh">—</dd></div>
+          <div><dt>Model error</dt><dd id="sMae">—</dd></div>
+        </dl>
+
+        <p id="warning" class="note warn" hidden></p>
+        <p id="error" class="note err" role="alert" hidden></p>
+        <p id="accuracy" class="fine"></p>
+      </section>
+    </div>
+
+    <details class="glass how">
+      <summary>How is this estimate made?</summary>
+      <p>Your choices are sent to a FastAPI service that loads a saved scikit-learn pipeline: one-hot encoding for the car model plus linear regression on age, mileage and fuel. The range shown is the estimate ± the model's typical test error, not a guarantee.</p>
+    </details>
+  </main>
+
+  <footer><p>Lab 07 · Machine Learning · Estimates are a guide based on past ads, not a guaranteed price.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
