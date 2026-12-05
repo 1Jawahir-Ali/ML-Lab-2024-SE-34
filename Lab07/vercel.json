@@ -1,0 +1,11 @@
+{
+  "routes":[
+    {
+      "src":"/(.*)",
+      "dest":"Lab07/api/main.py"
+    }
+  ]
+}
+    
+    
+    
