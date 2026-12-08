@@ -305,16 +305,13 @@ car-price-estimator/
 ├── 📊 data/pakistan_used_cars_clean.csv
 └── 📄 requirements.txt         # pinned versions
 ```
-
-> Your repository may also contain Vercel configuration files (for example `vercel.json`) that are not listed here.
-
 ---
 
 ## 💻 Run it locally
 
 ```bash
 # 1. Clone and enter the project
-git clone <your-repository-url>
+git clone https://github.com/1Jawahir-Ali/ML-Lab-2024-SE-34/edit/main/Lab07/README.md
 cd car-price-estimator
 
 # 2. Create a virtual environment
@@ -399,7 +396,5 @@ The app is deployed on **[Vercel](https://vercel.com)**. One public URL serves *
 ---
 
 **Developed by Jawahir Ali** · Software Engineering Student
-
-⭐ *If you found this project useful, consider giving it a star!*
 
 </div>
