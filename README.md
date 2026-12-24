@@ -51,12 +51,10 @@ Each lab is organized in its own folder and includes the code, notebooks, and da
 | 04 | Lab04 | Coming soon... | ⏳ Upcoming |
 | 05 | [📂 Lab05](./Lab05) | *Simple Linear Regression* | ✅ Completed |
 | 06 | [📂 Lab06](./Lab06) | *Multiple Regression* | ✅ Completed |
-| 07 | Lab07 | Coming soon... | ⏳ Upcoming |
-| 08 | Lab08 | Coming soon... | ⏳ Upcoming |
+| 07 | [📂 Lab07](./Lab07) | *Making a Model Useable* | ✅ Completed |
+| 08 | [📂 Lab08](./Lab08) | *Logistic Regression* | ✅ Completed |
 | 09 | Lab09 | Coming soon... | ⏳ Upcoming |
 | 10 | Lab10 | Coming soon... | ⏳ Upcoming |
-
-
 
 > 📝 *More labs will be added as the course progresses.*
 
@@ -156,14 +154,16 @@ By working through these labs, I am learning to:
 - [ ] Lab 04
 - [x] Lab 05
 - [x] Lab 06
-- [ ] Lab 07
-- [ ] Lab 08
+- [x] Lab 07
+- [x] Lab 08
 - [ ] Lab 09
 - [ ] Lab 10
-- [ ] Classification algorithms
+- [ ] Lab 11
+- [ ] Lab 12
+<!-- - [ ] Classification algorithms
 - [ ] Clustering techniques
 - [ ] Model evaluation & optimization
-- [ ] Mini project
+- [ ] Mini project -->
 
 ---
 
